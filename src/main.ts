@@ -5,12 +5,16 @@ async function bootstrap() {
 
   const app = await NestFactory.create(AppModule);
 
+  const frontendUrl = process.env.FRONTEND_URL || '';
+
   // Habilitar CORS
   app.enableCors({
     origin: [
       'http://localhost:3000', // frontend nextjs
+      'https://megapelistv.vercel.app/',
+      frontendUrl
     ],
-    methods: ['GET','POST','PUT','DELETE','PATCH'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
     credentials: true
   });
 

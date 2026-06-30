@@ -19,7 +19,7 @@ async function bootstrap() {
   });
 
   // Puerto del backend
-  await app.listen(4000);
+  await app.listen(process.env.PORT || 4000);
 
   console.log("🚀 MegapelisTV Backend corriendo en:");
   console.log("http://localhost:4000");
